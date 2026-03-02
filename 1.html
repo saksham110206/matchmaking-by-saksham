@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matchmaking Checklist</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #1a1a2e, #16213e, #0f3460);
+            color: #e94560;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .social-links {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .social-link {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 8px 12px;
+            border-radius: 25px;
+            backdrop-filter: blur(10px);
+            text-decoration: none;
+            color: #fff;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .social-link:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateX(5px);
+        }
+
+        .social-icon {
+            width: 28px;
+            height: 28px;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 12px;
+            color: white;
+        }
+
+        .instagram-icon {
+            background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+        }
+
+        .linkedin-icon {
+            background: #0077b5;
+        }
+
+        .social-username {
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 30px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            margin-top: 40px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .name-input {
+            margin-bottom: 15px;
+        }
+
+        .name-input input {
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid #e94560;
+            border-radius: 8px;
+            padding: 10px 15px;
+            color: #fff;
+            font-size: 18px;
+            text-align: center;
+        }
+
+        .name-input input::placeholder {
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            background: linear-gradient(45deg, #e94560, #f39c12);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .subheading {
+            font-size: 1.2em;
+            color: #bbb;
+            font-style: italic;
+            margin-bottom: 30px;
+        }
+
+        .controls {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .control-group {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        input[type="text"] {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid #e94560;
+            border-radius: 6px;
+            padding: 8px 12px;
+            color: #fff;
+        }
+
+        input[type="text"]::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        button {
+            background: linear-gradient(45deg, #e94560, #f39c12);
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(233, 69, 96, 0.4);
+        }
+
+        .delete-btn {
+            background: linear-gradient(45deg, #dc3545, #c82333);
+            padding: 4px 8px;
+            font-size: 12px;
+        }
+
+        .table-container {
+            overflow-x: auto;
+            border-radius: 10px;
+            background: rgba(0, 0, 0, 0.2);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 600px;
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: center;
+            border: 1px solid rgba(233, 69, 96, 0.3);
+        }
+
+        th {
+            background: linear-gradient(45deg, #e94560, #f39c12);
+            color: white;
+            font-weight: bold;
+            position: sticky;
+            top: 0;
+        }
+
+        td {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .person-name {
+            font-weight: bold;
+            color: #f39c12;
+            min-width: 120px;
+        }
+
+        .rating-input {
+            width: 60px;
+            text-align: center;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid #e94560;
+            border-radius: 4px;
+            padding: 5px;
+            color: #fff;
+        }
+
+        .total-score {
+            background: linear-gradient(45deg, #28a745, #20c997);
+            color: white;
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        .quality-header {
+            position: relative;
+            min-width: 100px;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px;
+            color: #bbb;
+            font-style: italic;
+        }
+
+        .winner-announcement {
+            background: linear-gradient(45deg, #28a745, #20c997);
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            margin: 20px 0;
+            font-size: 24px;
+            font-weight: bold;
+            box-shadow: 0 8px 32px rgba(40, 167, 69, 0.3);
+            animation: pulse 2s infinite;
+        }
+
+        .backup-option {
+            background: rgba(233, 69, 96, 0.1);
+            border: 2px solid #e94560;
+            color: #fff;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            margin: 20px 0;
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        .insta-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+            color: white;
+            text-decoration: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            margin: 10px 0;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .insta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(233, 69, 96, 0.4);
+            color: white;
+        }
+
+        .insta-icon {
+            width: 20px;
+            height: 20px;
+            border-radius: 4px;
+            background: rgba(255, 255, 255, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            font-weight: bold;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+            100% { transform: scale(1); }
+        }
+
+        .hearts-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 9999;
+            overflow: hidden;
+        }
+
+        .heart {
+            position: absolute;
+            color: #e94560;
+            font-size: 30px;
+            animation: float-up 4s linear forwards;
+            opacity: 0;
+        }
+
+        @keyframes float-up {
+            0% {
+                opacity: 1;
+                transform: translateY(100vh) rotate(0deg);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-100px) rotate(360deg);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+                margin-top: 80px;
+            }
+            
+            h1 {
+                font-size: 2em;
+            }
+            
+            .controls {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .control-group {
+                justify-content: center;
+            }
+
+            .social-links {
+                position: relative;
+                top: 0;
+                left: 0;
+                flex-direction: row;
+                justify-content: center;
+                margin-bottom: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Social Media Links -->
+    <div class="social-links">
+        <a href="https://www.linkedin.com/in/saksham-raut-8219b025a/" target="_blank" class="social-link" id="linkedinLink">
+            <div class="social-icon linkedin-icon">LN</div>
+            <span class="social-username">Saksham Raut</span>
+        </a>
+    </div>
+
+    <!-- Hearts Animation Container -->
+    <div class="hearts-animation" id="heartsContainer"></div>
+
+    <div class="container">
+        <div class="header">
+            <div class="name-input">
+                <input type="text" id="userName" placeholder="Enter your name" oninput="updateHeading()">
+            </div>
+            <h1 id="mainHeading">Matchmaking for (Enter Name)</h1>
+            <p class="subheading">Obviously never going to find someone like Saksham, so let's just look for someone slightly less amazing</p>
+        </div>
+
+        <div class="controls">
+            <div class="control-group">
+                <input type="text" id="personName" placeholder="Person's name">
+                <button onclick="addPerson()">Add Person</button>
+            </div>
+            <div class="control-group">
+                <input type="text" id="qualityName" placeholder="Quality name">
+                <button onclick="addQuality()">Add Quality</button>
+            </div>
+            <div class="control-group">
+                <button onclick="showWinner()" style="background: linear-gradient(45deg, #28a745, #20c997);">Show Winner</button>
+            </div>
+        </div>
+
+        <div id="winnerSection"></div>
+
+        <div class="table-container">
+            <table id="matchmakingTable">
+                <thead id="tableHeader">
+                    <tr>
+                        <th>Person</th>
+                        <th>Total Score</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="tableBody">
+                    <tr class="empty-state">
+                        <td colspan="3">Add people and qualities to start rating!</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        let people = [];
+        let qualities = [];
+        let ratings = {}; // Store ratings as {personIndex: {qualityIndex: rating}}
+
+        function updateHeading() {
+            const userName = document.getElementById('userName').value.trim();
+            const heading = document.getElementById('mainHeading');
+            if (userName) {
+                heading.textContent = `Matchmaking for ${userName}`;
+            } else {
+                heading.textContent = 'Matchmaking for (Enter Name)';
+            }
+        }
+
+        function addPerson() {
+            const personName = document.getElementById('personName').value.trim();
+            if (!personName) {
+                alert('Please enter a person\'s name');
+                return;
+            }
+            
+            if (people.includes(personName)) {
+                alert('This person already exists');
+                return;
+            }
+
+            people.push(personName);
+            document.getElementById('personName').value = '';
+            updateTable();
+        }
+
+        function addQuality() {
+            const qualityName = document.getElementById('qualityName').value.trim();
+            if (!qualityName) {
+                alert('Please enter a quality name');
+                return;
+            }
+            
+            if (qualities.includes(qualityName)) {
+                alert('This quality already exists');
+                return;
+            }
+
+            qualities.push(qualityName);
+            document.getElementById('qualityName').value = '';
+            updateTable();
+        }
+
+        function deletePerson(index) {
+            if (confirm(`Are you sure you want to delete ${people[index]}?`)) {
+                people.splice(index, 1);
+                // Reindex ratings
+                const newRatings = {};
+                Object.keys(ratings).forEach(personIndex => {
+                    const numIndex = parseInt(personIndex);
+                    if (numIndex < index) {
+                        newRatings[numIndex] = ratings[personIndex];
+                    } else if (numIndex > index) {
+                        newRatings[numIndex - 1] = ratings[personIndex];
+                    }
+                });
+                ratings = newRatings;
+                updateTable();
+            }
+        }
+
+        function deleteQuality(index) {
+            if (confirm(`Are you sure you want to delete the quality "${qualities[index]}"?`)) {
+                qualities.splice(index, 1);
+                // Remove ratings for this quality
+                Object.keys(ratings).forEach(personIndex => {
+                    if (ratings[personIndex]) {
+                        const newPersonRatings = {};
+                        Object.keys(ratings[personIndex]).forEach(qualityIndex => {
+                            const numIndex = parseInt(qualityIndex);
+                            if (numIndex < index) {
+                                newPersonRatings[numIndex] = ratings[personIndex][qualityIndex];
+                            } else if (numIndex > index) {
+                                newPersonRatings[numIndex - 1] = ratings[personIndex][qualityIndex];
+                            }
+                        });
+                        ratings[personIndex] = newPersonRatings;
+                    }
+                });
+                updateTable();
+            }
+        }
+
+        function showWinner() {
+            if (people.length === 0) {
+                alert('Add some people first!');
+                return;
+            }
+
+            // Calculate total scores for all people
+            const scores = people.map((person, index) => {
+                let total = 0;
+                if (ratings[index]) {
+                    Object.values(ratings[index]).forEach(rating => {
+                        total += rating;
+                    });
+                }
+                return { person, total, index };
+            });
+
+            // Find the winner (highest score)
+            const winner = scores.reduce((prev, current) => {
+                return (current.total > prev.total) ? current : prev;
+            });
+
+            // Display winner
+            const winnerSection = document.getElementById('winnerSection');
+            winnerSection.innerHTML = `
+                <div class="winner-announcement">
+                    🏆 WINNER: ${winner.person} with ${winner.total.toFixed(1)} points! 🏆
+                </div>
+                <div class="backup-option">
+                    If you are still not satisfied with your match, please check this.<br>
+                    <a href="https://www.instagram.com/skshmyrrrr/" target="_blank" class="insta-button">
+                        <div class="insta-icon">IG</div>
+                        @skshmyrrrr
+                    </a>
+                </div>
+            `;
+
+            // Start hearts animation
+            startHeartsAnimation();
+        }
+
+        function startHeartsAnimation() {
+            const heartsContainer = document.getElementById('heartsContainer');
+            const heartSymbols = ['💖', '💗', '💝', '💕', '💘', '❤️', '🧡', '💛', '💚', '💙', '💜'];
+            
+            // Clear any existing hearts
+            heartsContainer.innerHTML = '';
+            
+            let heartCount = 0;
+            const maxHearts = 50;
+            
+            const heartInterval = setInterval(() => {
+                if (heartCount >= maxHearts) {
+                    clearInterval(heartInterval);
+                    return;
+                }
+
+                const heart = document.createElement('div');
+                heart.className = 'heart';
+                heart.textContent = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+                
+                // Random position
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.animationDelay = Math.random() * 2 + 's';
+                heart.style.fontSize = (Math.random() * 20 + 20) + 'px';
+                
+                heartsContainer.appendChild(heart);
+                heartCount++;
+
+                // Remove heart after animation
+                setTimeout(() => {
+                    if (heartsContainer.contains(heart)) {
+                        heartsContainer.removeChild(heart);
+                    }
+                }, 4000);
+            }, 100);
+
+            // Stop animation after 6 seconds
+            setTimeout(() => {
+                clearInterval(heartInterval);
+            }, 6000);
+        }
+
+        function updateRating(personIndex, qualityIndex, value) {
+            if (!ratings[personIndex]) {
+                ratings[personIndex] = {};
+            }
+            
+            const numValue = parseFloat(value);
+            if (!isNaN(numValue)) {
+                ratings[personIndex][qualityIndex] = numValue;
+            } else {
+                delete ratings[personIndex][qualityIndex];
+            }
+            
+            updateTotalScore(personIndex);
+        }
+
+        function updateTotalScore(personIndex) {
+            const totalCell = document.getElementById(`total-${personIndex}`);
+            if (!totalCell) return;
+            
+            let total = 0;
+            if (ratings[personIndex]) {
+                Object.values(ratings[personIndex]).forEach(rating => {
+                    total += rating;
+                });
+            }
+            
+            totalCell.textContent = total.toFixed(1);
+        }
+
+        function updateTable() {
+            const header = document.getElementById('tableHeader');
+            const body = document.getElementById('tableBody');
+            
+            if (people.length === 0 && qualities.length === 0) {
+                // Show empty state
+                header.innerHTML = `
+                    <tr>
+                        <th>Person</th>
+                        <th>Total Score</th>
+                        <th>Action</th>
+                    </tr>
+                `;
+                body.innerHTML = `
+                    <tr class="empty-state">
+                        <td colspan="3">Add people and qualities to start rating!</td>
+                    </tr>
+                `;
+                return;
+            }
+
+            // Build header
+            let headerHTML = '<tr><th>Person</th><th>Total Score</th>';
+            qualities.forEach((quality, index) => {
+                headerHTML += `
+                    <th class="quality-header">
+                        ${quality}
+                        <br>
+                        <button class="delete-btn" onclick="deleteQuality(${index})">Delete</button>
+                    </th>
+                `;
+            });
+            headerHTML += '<th>Action</th></tr>';
+            header.innerHTML = headerHTML;
+
+            // Build body
+            if (people.length === 0) {
+                body.innerHTML = `
+                    <tr class="empty-state">
+                        <td colspan="${3 + qualities.length}">Add some people to start rating!</td>
+                    </tr>
+                `;
+                return;
+            }
+
+            let bodyHTML = '';
+            people.forEach((person, personIndex) => {
+                let rowHTML = `<tr><td class="person-name">${person}</td>`;
+                rowHTML += `<td class="total-score" id="total-${personIndex}">0.0</td>`;
+                
+                qualities.forEach((quality, qualityIndex) => {
+                    const currentRating = ratings[personIndex] && ratings[personIndex][qualityIndex] 
+                        ? ratings[personIndex][qualityIndex] : '';
+                    rowHTML += `
+                        <td>
+                            <input type="number" 
+                                   class="rating-input" 
+                                   min="0" 
+                                   max="10" 
+                                   step="0.1" 
+                                   value="${currentRating}"
+                                   onchange="updateRating(${personIndex}, ${qualityIndex}, this.value)"
+                                   placeholder="0-10">
+                        </td>
+                    `;
+                });
+                
+                rowHTML += `
+                    <td>
+                        <button class="delete-btn" onclick="deletePerson(${personIndex})">Delete</button>
+                    </td>
+                </tr>`;
+                bodyHTML += rowHTML;
+            });
+            
+            body.innerHTML = bodyHTML;
+            
+            // Update all total scores
+            people.forEach((_, index) => updateTotalScore(index));
+        }
+
+        // Initialize the table
+        updateTable();
+    </script>
+</body>
+</html>
